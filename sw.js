@@ -1,6 +1,6 @@
 // Saves the whole app on the phone so it opens with no internet.
 // When you change any file, change this number, or phones will keep the old version.
-const VERSION = 'headshape-7';
+const VERSION = 'headshape-8';
 const V = 'vendor/', M = V + 'face_mesh';
 const FILES = ['./', 'index.html', 'style.css', 'concrete.webp', 'fonts/archivo.woff2', 'cuts.js', 'analyse.js', 'draw.js', 'sketch.js', 'app.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-512.png', M + '.js', M + '.binarypb', M + '_solution_packed_assets.data',
