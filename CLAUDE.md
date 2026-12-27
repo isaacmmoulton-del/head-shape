@@ -41,11 +41,11 @@ The pictures are 3D heads with strand hair, drawn with a pencil filter (`sketch.
 - **Run one at a time.** Each run uses about 3 GB of memory.
 - `faces.py`: the three women. `wom.py`: long and mid-length cuts. `cuts3.py`: short cuts. `real7.py`: pencil lines and shading.
 - To put a picture in the app: greyscale, 600 x 733, brightness x 255/247 so the paper turns white, WebP quality 58, saved as `cuts/<cut-name>-<f or m>-<f or s>.webp` (last letter: front or side).
-- Built on Linux; not tried on Windows yet.
+- **Windows:** works (tried with `mei`, "Chin-length bob", front and side, about a minute). Also `pip install pycairo`, because `cairocffi` has no cairo library there. On the owner's computer it is all in `tools/drawing/.venv` (Git ignores it), so from `tools/drawing` run `.venv\Scripts\python.exe real7.py mei "Chin-length bob" out`.
 
 ## Tests (`tools/tests`)
 
-Need Node, `npm i playwright` and Google Chrome. Run from `tools/tests`.
+Need Node, `npm i playwright --no-save --no-package-lock` and Google Chrome. Run from `tools/tests`.
 
 - `node zoom.mjs`: taps, pinches, swipes and arrows.
 - `node full.mjs`: the whole app with the internet off. Needs a face photo you have permission to use, saved as `photo.jpg` (Git ignores it).

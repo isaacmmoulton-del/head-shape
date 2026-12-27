@@ -34,7 +34,7 @@ def facing(path,yaw,at,fr):
         sc=bpy.context.scene;m=bpy.data.materials.new('face');m.use_nodes=True;t=m.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');e=t.nodes.new('ShaderNodeEmission');l=t.nodes.new('ShaderNodeLayerWeight');l.inputs[0].default_value=.5;t.links.new(l.outputs['Facing'],e.inputs[0]);t.links.new(e.outputs[0],o.inputs[0])
         vl=bpy.context.view_layer;vl.material_override=m;hid=[q for q in sc.objects if q.name.startswith('lash')]
         for q in hid:q.hide_render=True
-        shoot(path,yaw,res=RES,samples=1,at=at,only_cam=True,**fr);sc.view_settings.view_transform='Raw';sc.render.image_settings.color_depth='16';sc.cycles.samples=32;sc.cycles.use_denoising=False;sc.render.filepath=path;bpy.ops.render.render(write_still=True)
+        shoot(path,yaw,res=RES,samples=1,at=at,only_cam=True,**fr);sc.view_settings.view_transform='Raw';sc.render.image_settings.color_depth='16';sc.cycles.samples=32;sc.cycles.use_denoising=False;sc.render.filepath=os.path.abspath(path);bpy.ops.render.render(write_still=True)
         vl.material_override=None;sc.view_settings.view_transform='Standard';sc.render.image_settings.color_depth='8'
         for q in hid:q.hide_render=False
     a=cv2.imread(path,-1).astype('f4')/65535.;return 1-a[...,0]*(a[...,3]>.5)

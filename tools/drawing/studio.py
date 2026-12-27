@@ -100,4 +100,4 @@ def shoot(path,yaw,at=(0,.42),res=(720,880),dist=22,lens=140,cz=-.28,samples=48,
     c=bpy.data.cameras.new('c');c.lens=lens;sc.camera=add(c,(0,-dist,cz),(0,0,cz))
     bpy.context.view_layer.update()
     if only_cam: return
-    sc.render.filepath=path;bpy.ops.render.render(write_still=True)
+    sc.render.filepath=os.path.abspath(path);bpy.ops.render.render(write_still=True)

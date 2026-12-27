@@ -1,4 +1,6 @@
-import numpy as np,json,subprocess,shutil,math,cairocffi as cairo,bpy
+import numpy as np,json,subprocess,shutil,math,bpy
+try: import cairocffi as cairo
+except (ImportError,OSError): import cairo  # Windows has no cairo library of its own; pycairo brings one
 from PIL import Image
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
