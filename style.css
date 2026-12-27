@@ -50,7 +50,7 @@ dialog{border:0;padding:0 16px 24px;color:var(--ink);background:var(--paper)}dia
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.row button{border:2px solid var(--ink);padding:8px 2px;font-size:14px;font-weight:600}.row svg{height:46px;display:block;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:5}
 .chips [aria-pressed=true],.row [aria-pressed=true]{background:var(--ink);color:#fff}
 #sheet .tile{border:2px solid var(--ink)}.found{font-size:15px;color:var(--quiet);margin-bottom:8px}.found:empty{display:none}
-#taps{width:min(94vw,460px);max-height:96dvh;padding:16px;margin:auto}#tapCount{color:var(--quiet);font-size:15px}#tapAsk{font-size:23px;line-height:1.08;min-height:52px;margin:4px 0 10px}#tapPic{display:block;margin:auto;max-width:100%;max-height:60dvh;touch-action:manipulation;cursor:crosshair}
+#taps{width:min(94vw,460px);max-height:96dvh;padding:16px;margin:auto}#tapCount{color:var(--quiet);font-size:15px}#tapAsk{font-size:23px;line-height:1.08;min-height:52px;margin:4px 0 10px}#tapPic{display:block;margin:auto;max-width:100%;max-height:60dvh;cursor:crosshair}
 .tapRow{display:flex;gap:8px;margin-top:12px}.tapRow button{flex:1;min-height:50px;border:2px solid var(--ink);font-weight:700}.tapRow button:disabled{opacity:.35}#tapOk{background:var(--spray);border-color:var(--spray);color:#fff}
 footer{padding:16px 16px calc(20px + env(safe-area-inset-bottom));font-size:14px;max-width:70ch}#result:not([hidden])~footer{padding-bottom:100px}
 @media(min-width:900px){.cut{flex-basis:380px}#cuts{padding:22px max(16px,calc((100vw - 1240px)/2))}#who.picked button{aspect-ratio:600/260}}
@@ -58,3 +58,7 @@ footer{padding:16px 16px calc(20px + env(safe-area-inset-bottom));font-size:14px
 .cut .rank{margin:0 -16px}
 @media(max-width:600px){#who:not(.picked) button{aspect-ratio:600/1020}#who:not(.picked) img{transform:scale(1.5);transform-origin:52% 40%}}
 #who.picked img{transform:none;object-position:50% 24%}
+
+/* Fast taps stay taps: no double-tap or pinch zoom, only swiping and scrolling. */
+*,::before,::after{touch-action:pan-x pan-y}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,.tile,.pic{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

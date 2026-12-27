@@ -161,7 +161,16 @@ $('go').onclick = () => { job++; S.shape = S.shape || 'oval'; S.open = true; ren
 $('again').onclick = reset;
 // Swiping, arrows and keys all move the same row of posters.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const move = d => { const c = $('cuts'), w = c.firstElementChild.offsetWidth + 14; c.scrollBy({ left: d * w, behavior: calm.matches ? 'auto' : 'smooth' }); };
+// Quick taps add up: each one counts from where the last one was heading.
+let goal = null, goalTimer;
+const move = d => {
+  const c = $('cuts'), cards = [...c.children]; if (!cards.length) return;
+  const x = i => Math.min(cards[i].offsetLeft - cards[0].offsetLeft, c.scrollWidth - c.clientWidth);
+  const here = goal ?? cards.reduce((b, _, i) => Math.abs(x(i) - c.scrollLeft) < Math.abs(x(b) - c.scrollLeft) ? i : b, 0);
+  goal = Math.max(0, Math.min(cards.length - 1, here + d));
+  clearTimeout(goalTimer); goalTimer = setTimeout(() => goal = null, 600);
+  c.scrollTo({ left: x(goal), behavior: calm.matches ? 'auto' : 'smooth' });
+};
 const ends = () => { const c = $('cuts'); $('prev').disabled = c.scrollLeft < 8; $('next').disabled = c.scrollLeft + c.clientWidth > c.scrollWidth - 8; };
 $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('cuts').onscroll = ends;
 $('cuts').onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? -1 : 1); } };
@@ -182,3 +191,6 @@ $('install').hidden = !(self === top && /iPhone|iPad/.test(navigator.userAgent) 
 window.claude?.hot?.snapshot?.(() => ({ ...S, views: {}, read: null, flags: [...S.flags] }));
 window.claude?.hot?.ready?.(d => { if (d?.who) { S = { ...S, ...d, flags: new Set(d.flags) }; render(); } });
 render();
+
+// iPhones ignore the page's own no-zoom setting in Safari, so pinches are stopped here too.
+for (const e of ['gesturestart', 'gesturechange']) document.addEventListener(e, x => x.preventDefault(), { passive: false });
