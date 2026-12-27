@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';import http from 'http';import fs from 'fs';
+const T={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png'};
+const srv=http.createServer((q,r)=>{let p='../..'+q.url.split('?')[0];if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'});r.end(b)})}).listen(8125);
+const b=await chromium.launch({channel:'chrome'});const cx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'});const p=await cx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:8125/');await p.click('#who [data-k=m]');await p.waitForTimeout(400);const c=await cx.newCDPSession(p);
+const z=()=>p.evaluate(()=>visualViewport.scale);
+const go=async l=>{await c.send('Input.synthesizeTapGesture',{x:200,y:420,tapCount:2,duration:40});await p.waitForTimeout(600);const d=await z();await c.send('Input.synthesizePinchGesture',{x:200,y:420,scaleFactor:2.5});await p.waitForTimeout(500);console.log(l,'double tap',d,'pinch',await z())};
+await go('start');
+await p.evaluate(()=>{const s=document.querySelector('#go');s&&s.click()});await p.waitForTimeout(400);
+if(await p.isVisible('#cuts')){await go('cuts');const x=()=>p.evaluate(()=>document.querySelector('#cuts').scrollLeft);const y=()=>p.evaluate(()=>scrollY);
+ const a=await x();await c.send('Input.synthesizeScrollGesture',{x:300,y:500,xDistance:-260,yDistance:0});await p.waitForTimeout(700);console.log('swipe',a,await x());
+ await c.send('Input.synthesizeScrollGesture',{x:200,y:600,xDistance:0,yDistance:-300});await p.waitForTimeout(500);console.log('scroll',await y());
+ const n=p.locator('#next');await n.tap();await n.tap();await p.waitForTimeout(900);console.log('fast next taps',await x(),'zoom',await z())}else console.log('cuts hidden');
+await b.close();srv.close();

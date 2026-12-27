@@ -1,0 +1,13 @@
+drawing/makehuman/
+drawing/out/
+drawing/h/
+drawing/sketch.cjs
+drawing/__pycache__/
+drawing/*.png
+drawing/*.log
+drawing/*.json
+drawing/*.raw
+drawing/*.ink
+tests/photo.jpg
+tests/*.png
+node_modules/

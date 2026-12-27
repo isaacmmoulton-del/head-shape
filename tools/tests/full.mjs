@@ -1,0 +1,27 @@
+import {chromium} from 'playwright';import http from 'http';import fs from 'fs';
+const T={html:'text/html',js:'text/javascript',css:'text/css',wasm:'application/wasm',png:'image/png',webp:'image/webp',webmanifest:'application/manifest+json'};
+const srv=http.createServer((q,r)=>{let p='../..'+q.url.split('?')[0].replace('/hs','');if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'});r.end(b)})}).listen(8124);
+const b=await chromium.launch({channel:'chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const cx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1.5,hasTouch:true});const p=await cx.newPage();
+p.on('pageerror',e=>console.log('ERR',e.message));p.on('response',r=>r.status()>399&&console.log(r.status(),r.url()));
+await p.goto('http://localhost:8124/hs/');const ready=()=>p.waitForFunction(()=>/no internet|could not/.test(document.querySelector('#status').textContent),{timeout:90000});
+await ready();await p.screenshot({path:'out-a1.png'});
+srv.close();srv.closeAllConnections();await p.reload();await ready();console.log('offline ok');
+await p.click('#who [data-k=f]');await p.setInputFiles('#in-front','photo.jpg');await p.waitForFunction(()=>S.read,{timeout:60000});
+const tap=async(x,y)=>{const r=await(await p.$('#tapPic')).boundingBox();await p.mouse.click(r.x+x*r.width,r.y+y*r.height)};
+await p.setInputFiles('#in-side','photo.jpg');await p.waitForSelector('#taps[open]');await tap(.7,.25);await p.screenshot({path:'out-a2.png'});
+await tap(.75,.4);await tap(.7,.8);await tap(.45,.5);await tap(.25,.4);console.log('side:',await p.textContent('#tapAsk'));await p.click('#tapUndo');await tap(.12,.4);console.log('side redo:',await p.textContent('#tapAsk'));await p.click('#tapOk');
+await p.setInputFiles('#in-back','photo.jpg');await p.waitForSelector('#taps[open]');for(const q of[[.3,.4],[.7,.4],[.2,.5],[.8,.5]])await tap(...q);await p.click('#tapSkip');console.log('back:',await p.textContent('#tapAsk'));await p.click('#tapOk');
+await p.waitForTimeout(400);await p.screenshot({path:'out-a3.png',fullPage:true});await p.click('#go');await p.waitForTimeout(300);console.log('pictures shown offline',await p.evaluate(()=>[...document.images].map(i=>i.complete&&i.naturalWidth>0).join()));await p.screenshot({path:'out-a4.png',fullPage:true});await p.click('#next');await p.waitForTimeout(700);await p.click('.cut:nth-child(2) .pic button:last-child');await p.screenshot({path:'out-a5.png'});await p.click('#tune');await p.waitForTimeout(200);await p.screenshot({path:'out-a6.png'});await p.click('#shapes [data-k=round]');await p.click('#sheetOk');console.log('adjusted:',await p.textContent('#shapeName'));
+console.log('flags',await p.evaluate(()=>[...S.flags].join()));
+console.log(await p.evaluate(PICS=>{const o=[];const go=(l,x)=>{const r=scoreCuts({upkeep:'any',flags:new Set(),...x});if(r.length<3)o.push('FEW('+r.length+') '+l);return r.slice(0,3).map(c=>c.name).join(' | ')};
+for(const s in SHAPES)o.push('F keep long '+s+': '+go(s,{who:'f',style:'salon',keep:'yes',len:5,hair:'straight',shape:s}));
+for(const s in SHAPES)o.push('F shorter '+s+': '+go(s,{who:'f',style:'salon',keep:'no',len:5,hair:'wavy',shape:s}));
+for(const s in SHAPES)o.push('F barber '+s+': '+go(s,{who:'f',style:'barber',keep:'no',len:5,hair:'straight',shape:s}));
+for(const s in SHAPES)o.push('M barber '+s+': '+go(s,{who:'m',style:'barber',keep:'no',len:2,hair:'straight',shape:s}));
+for(const w of'fm')for(const st in STYLE)for(const k in KEEP)for(const h in HAIR)for(const l of[1,2,3,4,5])go([w,st,k,h,l].join(' '),{who:w,style:st,keep:k,len:l,hair:h,shape:'oval'});
+for(const c of CUTS)for(const w of'fm')for(const m of picture(c.name,w).matchAll(/src="(.*?)"/g))if(!PICS.includes(m[1]))o.push('MISSING '+m[1]);o.push(CUTS.length+' cuts: '+['barber','salon','both'].map(s=>s+' '+CUTS.filter(c=>c.style===s).length)+'; no star '+CUTS.filter(c=>!STARS[c.name]).map(c=>c.name)+'; no look '+CUTS.filter(c=>!WHAT[c.name]).map(c=>c.name));
+// geometry checks
+const v=(view,p)=>measureView(view,p).found.join()||'none';o.push('normal side '+v('side',{hairline:[405,150],brow:[420,230],chin:[400,480],ear:[260,280],back:[100,240]}),'mirrored '+v('side',{hairline:[115,150],brow:[100,230],chin:[120,480],ear:[260,280],back:[420,240]}),'flat '+v('side',{hairline:[405,150],brow:[420,230],chin:[400,480],ear:[260,280],back:[150,240]}),'slope+chin mirrored '+v('side',{hairline:[160,150],brow:[100,230],chin:[150,480],ear:[260,280],back:[420,240]}),'normal back '+v('back',{left:[150,250],right:[370,250],earL:[128,300],earR:[392,300],nape:[262,480]}),'ears+uneven '+v('back',{left:[150,250],right:[370,250],earL:[105,300],earR:[415,300],nape:[280,480]}));
+return o.join('\n')},fs.readdirSync('../../cuts').map(f=>'cuts/'+f)));
+await p.click('#again');await p.click('#who [data-k=m]');await p.click('#go');console.log('man default:',await p.textContent('.cut h3'));await p.setViewportSize({width:360,height:700});await p.screenshot({path:'out-a7.png'});console.log('overflow',await p.evaluate(()=>document.documentElement.scrollWidth));await p.setViewportSize({width:1200,height:900});await p.screenshot({path:'out-a8.png'});await b.close();

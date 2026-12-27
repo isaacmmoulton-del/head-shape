@@ -1,0 +1,2 @@
+import {createRequire} from 'module';import fs from 'fs';const {sketch}=createRequire(import.meta.url)('./sketch.cjs');
+for(const f of process.argv.slice(2)){const m=JSON.parse(fs.readFileSync(f+'.json')),b=fs.readFileSync(f+'.raw'),g=new Float32Array(b.buffer,b.byteOffset,m.w*m.h);const t=Date.now(),k=sketch(g,m.w,m.h,m.o||{});fs.writeFileSync(f+'.ink',Buffer.from(k.buffer));if(m.v)console.log(f,Date.now()-t)}
