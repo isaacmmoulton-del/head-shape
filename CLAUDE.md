@@ -26,7 +26,8 @@ New pictures also need their names in `cuts-list.js`. `README.md` says what each
 
 ## Where things are up to
 
-- 34 cuts, 110 pictures (front and side), all with the new faces.
+- 42 cuts, 126 pictures (front and side), all with the new faces. Women are offered 34, men 41. For 12 of the men's the picture is still a woman.
+- The notes for the 8 newest men's cuts (end of the list in `cuts.js`) are a best guess. A barber has not checked them.
 - **The face sketches are not final.** Barber feedback on the shape of each cut is the next input.
 - Not yet tested properly: front, side and back photos on a real iPhone, and adding the app through Chrome on an iPhone.
 - Idea waiting: match the colours to photos of a real shop.
@@ -39,7 +40,7 @@ The pictures are 3D heads with strand hair, drawn with a pencil filter (`sketch.
 - Head data (free, CC0): `git clone --depth 1 https://github.com/makehumancommunity/makehuman tools/drawing/makehuman`, or set `MAKEHUMAN_DATA` to its `makehuman/data` folder.
 - Run from `tools/drawing`: `python real7.py mei "Chin-length bob" out`. First word: `ada`, `mei`, `zuri` or `male`. `all7.py` lists who wears which cut and redraws everything (about an hour).
 - **Run one at a time.** Each run uses about 3 GB of memory.
-- `faces.py`: the three women. `wom.py`: long and mid-length cuts. `cuts3.py`: short cuts. `real7.py`: pencil lines and shading.
+- `faces.py`: the three women. `wom.py`: long and mid-length cuts. `cuts3.py`: short cuts. `real7.py`: pencil lines and shading. `mens.py`: 8 more men's cuts, run as `mens.py "Edgar" out`; `fade=` there thins hair into skin.
 - To put a picture in the app: greyscale, 600 x 733, brightness x 255/247 so the paper turns white, WebP quality 58, saved as `cuts/<cut-name>-<f or m>-<f or s>.webp` (last letter: front or side).
 - **Windows:** works (tried with `mei`, "Chin-length bob", front and side, about a minute). Also `pip install pycairo`, because `cairocffi` has no cairo library there. On the owner's computer it is all in `tools/drawing/.venv` (Git ignores it), so from `tools/drawing` run `.venv\Scripts\python.exe real7.py mei "Chin-length bob" out`.
 

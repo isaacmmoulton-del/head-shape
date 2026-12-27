@@ -161,6 +161,23 @@ CUTS.push(
     sides: 'Cut dry, following the curl', top: 'Long layers, lift at the roots', finish: 'Leave-in and gel, diffuse' },
   { name: 'Tapered natural', style: 'both', hair: ['coily', 'curly'], len: 1, weeks: 4, fx: { height: 1.5, texture: 1.5, short: 1 },
     sides: 'Soft taper at the ears and nape', top: '3 to 6 cm of coils, fuller at the front', finish: 'Twist-out, light oil' });
+CUTS.push(                                                    // ---- More men's cuts ----
+  { name: 'Modern mullet', who: 'm', hair: ['straight', 'wavy', 'curly'], len: 3, weeks: 6, fx: { texture: 2, back: 2, fringe: 1, weight: .5 },
+    sides: '#3 to #4, or scissor, clear of the ear', top: '5 to 7 cm, choppy, pushed forward', finish: 'Salt spray, air dry' },
+  { name: 'Burst fade mohawk', who: 'm', hair: ALL, len: 2, weeks: 3, fx: { height: 2, tight: 2, texture: 1 },
+    sides: 'Burst fade, skin to #2 around the ear', top: '5 to 7 cm strip, down to the nape', finish: 'Matte clay, pushed to the centre' },
+  { name: 'Comb over fade', who: 'm', hair: ['straight', 'wavy'], len: 2, weeks: 3, fx: { part: 2, tight: 1.5, height: .5 },
+    sides: 'Skin to #2 mid fade', top: '7 to 9 cm, combed across from the part', finish: 'Pomade, light shine' },
+  { name: 'Edgar', who: 'm', hair: ['straight', 'wavy'], len: 2, weeks: 3, fx: { fringe: 2, tight: 2, short: .5 },
+    sides: 'Skin to #1 high fade', top: '4 to 6 cm, straight blunt fringe', finish: 'Matte paste, combed forward' },
+  { name: 'Two block', who: 'm', hair: ['straight', 'wavy'], len: 3, weeks: 5, fx: { weight: 1.5, fringe: 1.5, part: .5, texture: .5 },
+    sides: '#3 to #5 underneath, disconnected', top: '9 to 12 cm, falls loose over the sides', finish: 'Light cream, blow-dry' },
+  { name: 'Flat top', who: 'm', hair: ['straight', 'wavy'], len: 2, weeks: 2, fx: { height: 2, tight: 1.5, short: .5 },
+    sides: 'Skin to #2 fade', top: 'Levelled flat, 2 cm in the middle, longer at the edges', finish: 'Blow-dry up, firm wax' },
+  { name: 'Swept-back flow', who: 'm', style: 'both', hair: ['straight', 'wavy', 'curly'], len: 3, weeks: 8, fx: { back: 2, weight: 1.5, texture: 1, height: 1 },
+    sides: 'Scissor only, swept over the ear', top: '10 to 14 cm, pushed back off the face', finish: 'Light cream, air dry' },
+  { name: 'Skin fade buzz', who: 'm', hair: ALL, len: 1, weeks: 2, fx: { short: 2, tight: 2 },
+    sides: 'Skin fade', top: '#1 to #2 all over', finish: 'None needed' });
 for (const c of CUTS) c.style = c.style || (['Mid-length layers', 'Curtain fringe', 'Long layers', 'Rounded afro, tapered', 'Curly top, low taper'].includes(c.name) ? 'both' : 'barber');
 
 // ---- Celebrity examples ----

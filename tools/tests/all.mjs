@@ -4,7 +4,7 @@ const T={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp',
 const srv=http.createServer((q,r)=>{let p='../..'+q.url.split('?')[0];if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'});r.end(b)})}).listen(8126);
 const b=await chromium.launch({channel:'chrome'});let bad=0;
 const ok=(name,pass,got)=>{if(!pass)bad++;console.log(pass?'ok  ':'FAIL',name,got??'')};
-for(const [who,total] of [['f',34],['m',33]]){
+for(const [who,total] of [['f',34],['m',41]]){
   const cx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'block'}),p=await cx.newPage();
   p.on('pageerror',e=>ok('page error',false,e.message));
   await p.goto('http://localhost:8126/');await p.click(`#who [data-k=${who}]`);await p.click('#go');

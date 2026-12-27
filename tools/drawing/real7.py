@@ -59,12 +59,15 @@ def picture5(H,groups,out,yaw,z,rng,per,sex):
         xy,dep=project(P,w,h)
         for t in(0,.5):
             X=(xy[:,:-1]*(1-t)+xy[:,1:]*t).reshape(-1,2);D_=(dep[:,:-1]*(1-t)+dep[:,1:]*t).reshape(-1);ix=(X/2).astype(int);ok=(ix[:,0]>=0)&(ix[:,1]>=0)&(ix[:,0]<zb.shape[1])&(ix[:,1]<zb.shape[0]);np.minimum.at(zb,(ix[ok,1],ix[ok,0]),D_[ok])
-    cM=np.array(sc.camera.matrix_world);f_=sc.camera.data.lens/sc.camera.data.sensor_width*max(w,h);GR=6;skd=np.full((h//GR+2,w//GR+2),1e9)
+    cM=np.array(sc.camera.matrix_world);f_=sc.camera.data.lens/sc.camera.data.sensor_width*max(w,h);GR=6;skd=np.full((h//GR+2,w//GR+2),1e9);skz=np.zeros_like(skd)
     for yy in range(skd.shape[0]):
         for xx in range(skd.shape[1]):
             v=np.array([(xx*GR+GR/2-w/2)/f_,-(yy*GR+GR/2-h/2)/f_,-1.]);dv=cM[:3,:3]@(v/np.linalg.norm(v));hit=bvh.ray_cast(Vector(cam),Vector(dv))
-            if hit[0] is not None: skd[yy,xx]=hit[3]/np.linalg.norm(v)
+            if hit[0] is not None: skd[yy,xx]=hit[3]/np.linalg.norm(v);skz[yy,xx]=hit[0][2]
     from scipy.ndimage import minimum_filter;S_=np.kron(np.where(skd>1e8,minimum_filter(skd,3),skd),np.ones((GR,GR)))[:h,:w];S_=np.where(al>.45,S_,1e9);Z_=np.kron(zb,np.ones((2,2)))[:h,:w];hm=np.clip(gaussian_filter(((Z_<S_+.0)&(Z_<1e8)).astype('f4'),1.3)*1.6-.25,0,1);from scipy.ndimage import median_filter;hm=np.minimum(hm,gaussian_filter(median_filter((hm>.5).astype('u1'),7).astype('f4'),1.2)*1.5)
+    fd=next((q['fade'] for q in groups if 'fade' in q),None)
+    if fd:   # a clipper fade: hair lying close to the skin thins out between these two heights
+        zm_=gaussian_filter(np.kron(skz,np.ones((GR,GR)))[:h,:w],GR*.7);near=gaussian_filter(((S_-Z_<.12)&(S_<1e8)).astype('f4'),2.5*k);hm=hm*(1-near*(1-ss(zm_,*fd)))
     # hair: real light, stretched to pencil range, strand contrast kept
     m=hm>.7;L=g1;lo,hi=np.percentile(L[m],[4,93]);t=np.clip((L-lo)/(hi-lo),0,1);soft=gaussian_filter(t,4*k);fine=t-gaussian_filter(t,2.2*k);v=np.clip(.01+1.02*soft**.74+1.3*fine,0,1)
     hink=np.clip((1-v)**1.1*1.02,0,.97)

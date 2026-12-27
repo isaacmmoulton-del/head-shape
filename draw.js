@@ -34,7 +34,15 @@ const WHAT = {
   "Long layered curls": "Long natural curls with layers for lift.",
   "Pixie cut": "Short and soft, longer on top, swept to one side.",
   "Undercut pixie": "Clippered underneath, long and swept across on top.",
-  "Tapered natural": "Short natural coils, fuller on top, tapered at the sides."
+  "Tapered natural": "Short natural coils, fuller on top, tapered at the sides.",
+  "Modern mullet": "Short at the sides, longer and loose at the back.",
+  "Burst fade mohawk": "A tall strip down the middle, faded around the ears.",
+  "Comb over fade": "Combed across from a side part, sides faded to skin.",
+  "Edgar": "Straight blunt fringe, with a high fade all round.",
+  "Two block": "Long and loose on top, falling over short sides.",
+  "Flat top": "Stands straight up and cut level, like a box.",
+  "Swept-back flow": "Medium length, pushed back off the face.",
+  "Skin fade buzz": "Very short on top, faded down to bare skin."
 };
 const slug = name => name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const ONLY_F = ['bixie', 'butterfly-layers', 'chin-length-bob', 'curtain-bangs-long-hair', 'french-bob-with-fringe', 'full-fringe-long-hair', 'lob', 'long-layered-curls', 'long-one-length', 'pixie-cut', 'rounded-curly-bob', 'side-swept-long-waves', 'undercut-pixie'];
