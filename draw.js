@@ -39,9 +39,9 @@ const WHAT = {
 const slug = name => name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const ONLY_F = ['bixie', 'butterfly-layers', 'chin-length-bob', 'curtain-bangs-long-hair', 'french-bob-with-fringe', 'full-fringe-long-hair', 'lob', 'long-layered-curls', 'long-one-length', 'pixie-cut', 'rounded-curly-bob', 'side-swept-long-waves', 'undercut-pixie'];
 const src = key => self.PICS?.[key] || `cuts/${key}.webp`;
-function picture(name, who) {
-  const n = slug(name), w = ONLY_F.includes(n) ? 'f' : who || 'm';
-  return `<div class="pic"><img src="${src(`${n}-${w}-f`)}" width="600" height="733" alt="Pencil sketch of the ${name.toLowerCase()}, front"><img src="${src(`${n}-${w}-s`)}" width="600" height="733" alt="Pencil sketch of the ${name.toLowerCase()}, side"><div><button aria-pressed="true">Front</button><button aria-pressed="false">Side</button></div></div>`;
+function picture(name, who, lazy) {                         // lazy: only load the picture when it is nearly on screen
+  const n = slug(name), w = ONLY_F.includes(n) ? 'f' : who || 'm', l = lazy ? 'loading="lazy" ' : '';
+  return `<div class="pic"><img ${l}src="${src(`${n}-${w}-f`)}" width="600" height="733" alt="Pencil sketch of the ${name.toLowerCase()}, front"><img ${l}src="${src(`${n}-${w}-s`)}" width="600" height="733" alt="Pencil sketch of the ${name.toLowerCase()}, side"><div><button aria-pressed="true">Front</button><button aria-pressed="false">Side</button></div></div>`;
 }
 
 // ---- The client's photo as a pencil sketch ----  (the drawing itself is done in sketch.js)

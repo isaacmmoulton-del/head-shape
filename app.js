@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const VIEWS = { front: 'Front', side: 'Side', back: 'Back' };
-const fresh = () => ({ who: null, style: 'barber', keep: 'no', shape: null, read: null, hair: 'straight', len: 2, upkeep: 'any', flags: new Set(), views: {}, open: false });
+const fresh = () => ({ who: null, style: 'barber', keep: 'no', shape: null, read: null, hair: 'straight', len: 2, upkeep: 'any', flags: new Set(), views: {}, open: false, all: false });
 let S = fresh(), engine, job = 0;
 
 // Draws a head outline from widths, so every shape comes from the same few numbers.
@@ -66,12 +66,18 @@ function render() {
     $('found-' + w).textContent = !m ? '' : !m.seen.length ? 'Photo added, not measured. Tick what you see.'
       : (m.found.length ? 'Measured from the photo: ' + m.found.map(k => FLAGS[k].name.toLowerCase()).join(', ') + '.' : 'Measured from the photo: nothing unusual.') + ' Change it if you disagree.';
   }
-  const all = scoreCuts(S), top = all.slice(0, 6), low = all.slice(6).filter(c => c.score < 0 && c.bad).slice(-2);
-  const key = top.map(c => c.name).join() + S.who + S.shape;
+  // Best six first. "See all" adds the rest: the ones that suit this client, then the ones that don't, marked with why.
+  const all = scoreCuts(S), every = scoreCuts(S, true), best = all.slice(0, 6), names = new Set(best.map(c => c.name));
+  const more = every.filter(c => !names.has(c.name)), top = S.all ? [...best, ...more.filter(c => !c.miss), ...more.filter(c => c.miss)] : best;
+  $('count').textContent = S.all ? `All ${top.length} cuts, best first` : `Best ${best.length} of ${every.length} cuts`;
+  $('all').textContent = S.all ? 'Best only' : 'See all cuts'; $('all').setAttribute('aria-pressed', S.all);
+  const low = all.slice(6).filter(c => c.score < 0 && c.bad).slice(-2);
+  const key = top.map(c => c.name).join() + S.who + S.shape + S.hair + S.len + S.all;
   if (key !== shown) {
     shown = key;
-    $('cuts').innerHTML = top.map((c, i) => `<article class="cut"><p class="rank">${i ? `${i + 1} of ${top.length}` : 'Best match'}<span>${{ salon: 'Salon', barber: 'Barber', both: 'Salon or barber' }[c.style]}</span></p>
-      ${picture(c.name, S.who)}
+    $('cuts').innerHTML = top.map((c, i) => `<article class="cut"><p class="rank">${i || !best.length ? `${i + 1} of ${top.length}` : 'Best match'}<span>${{ salon: 'Salon', barber: 'Barber', both: 'Salon or barber' }[c.style]}</span></p>
+      ${picture(c.name, S.who, i > 5)}
+      ${c.miss ? `<p class="miss">${c.miss}</p>` : ''}
       <h3>${c.name}</h3>
       <p class="what">${WHAT[c.name] || ''}</p>
       <p><b>Why it works:</b> ${c.good.length ? c.good.join(', and ') + '.' : 'a safe, neutral option.'}</p>
@@ -175,6 +181,7 @@ const ends = () => { const c = $('cuts'); $('prev').disabled = c.scrollLeft < 8;
 $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('cuts').onscroll = ends;
 $('cuts').onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? -1 : 1); } };
 $('cuts').onclick = e => { const p = e.target.closest('.pic'); if (p) { const side = p.classList.toggle('side'); p.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', side === !!i)); } };
+$('all').onclick = () => { const c = $('cuts'), x = c.scrollLeft; S.all = !S.all; render(); if (S.all) c.scrollLeft = x; };   // opening the full list keeps your place
 $('tune').onclick = () => { $('sheet').showModal(); $('sheet').scrollTop = 0; };
 $('sheetOk').onclick = () => $('sheet').close();
 $('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').close(); };

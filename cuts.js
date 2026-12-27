@@ -204,10 +204,12 @@ const STARS = {
   'Long layers':       [['Jason Momoa', 'long, trimmed regularly', 'oval'], ['Jessica Alba', 'layered around the face', 'oval', 'f'], ['Gabrielle Union', 'volume on top', 'round', 'f'], ['Olivia Wilde', 'soft layers from below the jaw', 'square', 'f']],
 };
 
-function scoreCuts(s) {
+// every = true scores all the cuts for this client, and says in "miss" why one does not suit them.
+function scoreCuts(s, every) {
   const flags = [...s.flags].map(k => FLAGS[k]);
   let pool = CUTS.filter(c => c.hair.includes(s.hair) && c.len <= s.len && (!c.who || c.who === s.who) && (s.style === 'both' || c.style === 'both' || c.style === s.style));
-  if (s.keep === 'yes' && s.style !== 'barber')               // keep the length: only step shorter if there are too few
+  if (every) pool = CUTS.filter(c => !c.who || c.who === s.who);
+  else if (s.keep === 'yes' && s.style !== 'barber')               // keep the length: only step shorter if there are too few
     for (let min = s.len; min > 0; min--) { const p = pool.filter(c => c.len >= min); if (p.length >= 3) { pool = p; break; } }
   return pool.map(c => {
     const pull = {};
@@ -222,7 +224,8 @@ function scoreCuts(s) {
     if (s.style === 'barber' && c.style === 'barber') score += 2;   // asked for barber cuts: clipper work first
     if (s.upkeep === 'low') score += (Math.min(c.weeks, 8) - 4) * 1.5;
     const by = Object.entries(pull).sort((a, b) => b[1] - a[1]);
-    return { ...c, score, stars, good: by.filter(e => e[1] >= 1).slice(0, 2).map(e => EFFECTS[e[0]].good),
+    const miss = [c.hair.includes(s.hair) ? '' : `Best on ${c.hair.map(h => HAIR[h].toLowerCase()).join(' or ')} hair`, c.len > s.len ? 'Needs longer hair' : ''].filter(Boolean).join('. ');
+    return { ...c, miss, score, stars, good: by.filter(e => e[1] >= 1).slice(0, 2).map(e => EFFECTS[e[0]].good),
       bad: by.filter(e => e[1] <= -1.5).slice(-1).map(e => EFFECTS[e[0]].bad)[0] };
   }).sort((a, b) => b.score - a.score);
 }

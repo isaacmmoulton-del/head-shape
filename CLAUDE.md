@@ -48,4 +48,5 @@ The pictures are 3D heads with strand hair, drawn with a pencil filter (`sketch.
 Need Node, `npm i playwright --no-save --no-package-lock` and Google Chrome. Run from `tools/tests`.
 
 - `node zoom.mjs`: taps, pinches, swipes and arrows.
+- `node all.mjs`: the "See all cuts" button, for a woman and a man. If a cut is added or removed, change the totals at the top of its loop.
 - `node full.mjs`: the whole app with the internet off. Needs a face photo you have permission to use, saved as `photo.jpg` (Git ignores it).
