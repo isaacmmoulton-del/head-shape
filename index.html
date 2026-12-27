@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Head Shape</title>
+<meta name="claude:search" content="A haircut suggestion tool for barbers and salons. Pick man or woman, add front, side and back photos that turn into pencil drawings, tap a few spots to measure the head, then swipe through haircut posters for that face shape, sketched from the front and side. Concrete grey with white paper posters, black type and cobalt blue.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- The browser itself blocks this page from sending anything to another site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; form-action 'none'">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Head Shape">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Head Shape</h1>
+  <button id="again" hidden>Next client</button>
+</header>
+<main>
+  <section id="start">
+    <h2 class="q">Who's in the chair?</h2>
+    <div id="who"></div>
+    <div id="ask" hidden>
+      <p class="lead">Fill the frame with the head. Chin level, mouth closed, long hair tied back.</p>
+      <div id="shots-start"></div>
+      <button id="go" class="btn"></button>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <p id="install" hidden>To use it offline on an iPhone: tap Share in Safari, then Add to Home Screen, then open it once from there.</p>
+  </section>
+  <section id="result" hidden>
+    <div class="shape">
+      <canvas id="portrait" role="img" aria-label="Pencil drawing of the client" hidden></canvas>
+      <div>
+        <p id="kind"></p>
+        <h2 id="shapeName" tabindex="-1"></h2>
+        <p id="goal"></p>
+      </div>
+    </div>
+    <p id="warn" hidden></p>
+    <div id="cuts" tabindex="0" aria-label="Suggested cuts, swipe sideways"></div>
+    <div class="under">
+      <p id="tips"></p>
+      <p id="avoid"></p>
+    </div>
+    <nav>
+      <button id="prev" aria-label="Previous cut"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button id="tune">Adjust</button>
+      <button id="next" aria-label="Next cut"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </nav>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="sheetHead">
+  <div class="bar"><h2 id="sheetHead">Adjust</h2><button id="sheetOk">Show cuts</button></div>
+  <h3>Client</h3><div id="who2" class="chips"></div>
+  <h3>Show me</h3><div id="style" class="chips"></div>
+  <h3>Hair</h3><div id="hair" class="chips"></div>
+  <h3>Length now</h3><div id="len" class="chips"></div>
+  <div id="keepBox"><h3>Length after</h3><div id="keep" class="chips"></div></div>
+  <h3>Face shape</h3><div id="shapes" class="row"></div>
+  <h3>Photos</h3><div id="shots-result"><div id="shots">
+      <label class="tile" id="tile-front" for="in-front"><canvas id="shot-front" role="img" aria-label="Pencil drawing, front" hidden></canvas><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8c10 0 16 7 16 18 0 13-7 25-16 25S14 39 14 26C14 15 20 8 30 8ZM23 28h2M35 28h2M26 41h8"/></svg><b>Front</b><span id="note-front"></span></label><input id="in-front" class="vh" type="file" accept="image/*">
+      <label class="tile" id="tile-side" for="in-side"><canvas id="shot-side" role="img" aria-label="Pencil drawing, side" hidden></canvas><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M42 20C40 11 34 8 27 8 16 8 10 17 12 28c1 7 5 10 7 13v11M42 20l1 8 4 6-4 2 0 5c0 4-3 5-9 4v7M26 27a3 4 0 1 0 .1 0"/></svg><b>Side</b><span id="note-side"></span></label><input id="in-side" class="vh" type="file" accept="image/*">
+      <label class="tile" id="tile-back" for="in-back"><canvas id="shot-back" role="img" aria-label="Pencil drawing, back" hidden></canvas><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8c10 0 16 7 16 18 0 9-4 15-8 19v7M30 8C20 8 14 15 14 26c0 9 4 15 8 19v7M13 26c-4 0-4 8 1 9M47 26c4 0 4 8-1 9M22 44q8 4 16 0"/></svg><b>Back</b><span id="note-back"></span></label><input id="in-back" class="vh" type="file" accept="image/*">
+    </div></div>
+  <h3>From the side</h3><p id="found-side" class="found"></p><div id="flags-side" class="chips"></div>
+  <h3>From behind</h3><p id="found-back" class="found"></p><div id="flags-back" class="chips"></div>
+  <h3>Upkeep</h3><div id="upkeep" class="chips"></div>
+</dialog>
+<dialog id="taps" aria-labelledby="tapAsk">
+  <p id="tapCount"></p>
+  <p id="tapAsk" aria-live="polite"></p>
+  <canvas id="tapPic"></canvas>
+  <div class="tapRow"><button id="tapUndo">Undo</button><button id="tapSkip">Can't see it</button><button id="tapOk">Done</button></div>
+</dialog>
+<footer>Photos become drawings on this phone, are never uploaded, and are wiped at Next client. Suggestions are a starting point; the barber decides.</footer>
+<script src="vendor/face_mesh.js"></script>
+<script src="cuts.js"></script>
+<script src="analyse.js"></script>
+<script src="sketch.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
